@@ -300,26 +300,38 @@ function showResult() {
   '</div>' +
   leakHtml +
 
+  '<div style="background:#fffbeb;border:1px solid #f6e05e;color:#744210;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.65;margin-bottom:14px;text-align:left">' +
+    '<b>先看清楚再选：</b>无论选 198 定制版还是免费版，都需要<b>先填同一份《22 题摸底问卷》</b>（约 2–3 分钟），让我拿到您门店的成本、客单价与转化数据。<b>两个版本的区别在于填完后交付什么，不在于填不填问卷。</b>' +
+  '</div>' +
+
   '<div class="price-card">' +
     '<div class="pc-tag">付费定制版 · 需要完整打法与算账选这个</div>' +
     '<h3>198 元 · 门店本月定制策略方案</h3>' +
     '<div class="price-line">¥198 <span>/ 次 · 单月定制，不自动续费</span></div>' +
+    '<div style="background:#fffaf0;border:1px dashed #d69e2e;border-radius:8px;padding:10px 12px;margin:10px 0 12px;font-size:13px;color:#744210;line-height:1.7;text-align:left">' +
+      '<b>服务流程（同样先填 22 题）：</b><br>' +
+      '① <b>先填下方 22 题摸底问卷（免费）</b>，您刚才测出的薄弱项会自动带入；<br>' +
+      '② 提交后加微信，把问卷给您的专属编号发给我；<br>' +
+      '③ 我先按您填的数据算账评估适配度，<b>确认需求后再付 198 元</b>，微信约定交付时间。' +
+    '</div>' +
+    '<div style="font-size:12.5px;font-weight:700;color:#4a5568;margin-bottom:6px;text-align:left">付费后为您交付：</div>' +
     '<ul>' +
       cardFirstLi +
       '<li><b>1 套为您店定制的本月打法：</b>按行业、预算与客群匹配具体策略（不套固定模板），含活动机制与话术文案</li>' +
       '<li><b>1 张投入产出算账说明：</b>先按您的成本与客单算账，风险过大或账算不平的玩法会如实提醒，不硬推</li>' +
       '<li><b>7 天执行指引：</b>每日动作、负责人和观察指标</li>' +
     '</ul>' +
-    '<div class="note">交付方式：微信发送为您定制的方案资料（精简、照着做即可）。<br>付费与交付节奏：<b>加微信确认需求后再付费</b>，交付时间与顾问约定。</div>' +
+    '<div class="note">交付方式：微信发送为您定制的方案资料（精简、照着做即可）。<br>付费与交付节奏：填问卷不收费，<b>加微信确认需求后再付费</b>；若按数据评估不适合做，会如实告诉您，不硬推。</div>' +
+    '<a class="fb-btn" id="paidQuizLink" href="' + quizLink + '" style="display:block;text-decoration:none;margin-bottom:10px">① 先填 22 题摸底问卷（198与免费版共用）→</a>' +
     '<button type="button" class="cta-full" id="buyWxBtn">复制微信号 llq00707</button>' +
-    '<button type="button" class="cta-sub" id="buyMsgBtn">复制「测试结果 + 198咨询话术」</button>' +
+    '<button type="button" class="cta-sub" id="buyMsgBtn">复制「测试结果 + 198意向话术」（想先微信沟通点这里）</button>' +
   '</div>' +
 
   '<div class="free-box">' +
     '<div class="fb-tag">免费版 · 0 元</div>' +
-    '<h3>填 22 题摸底问卷，当场免费看《门店基础简评》</h3>' +
-    '<p>提交后本页当场生成您填报数据里的异常提醒与本月避坑建议（约 2–3 分钟，自动带上您刚才的测试薄弱项）。<br><b>免费版边界：</b>给基础方向与避坑提醒；<b>不含</b>具体活动机制、执行话术和投入产出算账表（需要这三样请选上方 198 定制版）。</p>' +
-    '<a class="fb-btn" id="freeQuizLink" href="' + quizLink + '">免费填 22 题，领基础简评 →</a>' +
+    '<h3>填同一份 22 题问卷，当场免费看《基础简评》</h3>' +
+    '<p>填的是<b>上面同一份 22 题摸底问卷</b>（约 2–3 分钟，自动带上您刚才的测试薄弱项）。提交后当场生成您填报数据里的异常提醒与本月避坑建议。<br><b>免费版边界：</b>给基础方向与避坑提醒；<b>不含</b>具体活动机制、执行话术和投入产出算账表（需要这三样请选 198 定制版）。</p>' +
+    '<a class="fb-btn" id="freeQuizLink" href="' + quizLink + '">免费填 22 题，当场看《基础简评》 →</a>' +
   '</div>' +
 
   '<div class="actions">' +
