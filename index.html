@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>3分钟测出你的店在悄悄漏多少钱</title>
+<title>1分钟测出你的店漏在哪个经营环节</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; }
@@ -99,7 +99,6 @@ body {
 .sub-box .dim-tag { display:inline-block; font-size:0.72rem; background:#374151; color:#e5e7eb; border-radius:6px; padding:2px 8px; margin-bottom:8px; }
 .sub-box p { font-size: 0.86rem; color: #d1d5db; line-height: 1.7; margin-bottom: 6px; }
 .sub-box p b { color: #f3f4f6; }
-.leak-rank { font-size: 0.75rem; color: #9ca3af; margin-bottom: 8px; }
 .price-card { background: linear-gradient(180deg, #1f2937 0%, #27272a 100%); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 20px 18px; margin-top: 18px; text-align: left; }
 .price-card .pc-tag { font-size: 0.72rem; color: #111827; background: #fbbf24; font-weight: 700; padding: 3px 10px; border-radius: 6px; display: inline-block; margin-bottom: 10px; }
 .price-card h3 { font-size: 1.12rem; color: #fbbf24; margin-bottom: 6px; }
@@ -110,19 +109,22 @@ body {
 .price-card li::before { content: "✓"; position: absolute; left: 0; color: #fbbf24; font-weight: 700; }
 .price-card li b { color: #fbbf24; }
 .price-card .note { font-size: 0.76rem; color: #9ca3af; line-height: 1.6; margin-bottom: 12px; }
-.cta-full { display: block; width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #111827; border: none; border-radius: 12px; padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; }
+.cta-full { display: block; width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #111827; border: none; border-radius: 12px; padding: 14px; font-size: 0.95rem; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; margin-bottom: 8px; }
 .cta-full:active { transform: scale(0.98); }
-.free-link-card { display: block; background: #1f2937; border: 1px solid #374151; border-radius: 14px; padding: 15px 16px; margin-top: 12px; text-decoration: none; color: #e5e7eb; text-align: left; }
-.free-link-card .t { font-size: 0.9rem; font-weight: 600; color: #fbbf24; margin-bottom: 4px; }
-.free-link-card .d { font-size: 0.78rem; color: #9ca3af; line-height: 1.5; }
-.section-divider { text-align: center; font-size: 0.78rem; color: #6b7280; margin: 18px 0 4px; }
+.cta-sub { display: block; width: 100%; background: transparent; border: 1.5px solid #f59e0b; color: #fbbf24; border-radius: 12px; padding: 12px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-align: center; margin-bottom: 8px; }
+.free-box { background: #1f2937; border: 1.5px solid #34d399; border-radius: 16px; padding: 18px 16px; margin-top: 14px; text-align: left; }
+.free-box .fb-tag { font-size: 0.72rem; color: #111827; background: #34d399; font-weight: 700; padding: 3px 10px; border-radius: 6px; display: inline-block; margin-bottom: 10px; }
+.free-box h3 { font-size: 1.05rem; color: #6ee7b7; margin-bottom: 8px; }
+.free-box p { font-size: 0.84rem; color: #d1d5db; line-height: 1.65; margin-bottom: 10px; }
+.free-box .fb-btn { display: block; width: 100%; text-align: center; background: #10b981; color: #062e20; border-radius: 10px; padding: 13px; font-size: 0.95rem; font-weight: 700; text-decoration: none; }
+.section-divider { text-align: center; font-size: 0.78rem; color: #9ca3af; margin: 18px 0 4px; }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <h1>3分钟测出你的店在悄悄漏钱</h1>
-    <p>5道经营动作题 · 测出漏在哪个环节 · 免费出结果</p>
+    <h1>1分钟测出你的店漏在哪个环节</h1>
+    <p>5道经营动作题 · 找出薄弱环节 · 免费当场出结果</p>
   </div>
   <div class="progress-wrap" id="pw">
     <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
@@ -134,11 +136,9 @@ body {
 </div>
 
 <script>
-// 5 道题对应 5 个独立漏钱维度（全部为可观察的经营动作，不考态度口号）
-// s 值仅用于总分段位；漏点定位看“哪道题得分低”，不看总分一刀切
 var Q = [
   {
-    dim: "首单成交主张", section: "1.5 成交主张与成交条款 / 1.7 超级赠品",
+    dim: "首单成交主张",
     title: "面对进店犹豫、嫌贵的顾客，你们主要靠什么让他下单？",
     opts: [
       {l:"A", t:"有一套固定的权益+赠品组合主张，员工照着讲", s:3},
@@ -146,63 +146,62 @@ var Q = [
       {l:"C", t:"主要靠打折降价，或者客人走了也没办法", s:0}
     ],
     symptom: "客人来了留不住、一嫌贵就只能降价，利润越卖越薄。",
-    fix: "做「加了超级赠品的成交主张」：价格一分不降，用高感知低成本的赠品组合把“不值”变成“太值了”。"
+    fix: "优先梳理「原价不动的成交理由」：用顾客算得过来账的权益组合，替代一味打折。"
   },
   {
-    dim: "定价与毛利账", section: "1.1 成交地基 / 3.4 计算鱼饵成本",
+    dim: "定价与毛利账",
     title: "你们给主力产品或活动定价时，最接近下面哪种做法？",
     opts: [
-      {l:"A", t:"先算清成本和三档账（最坏/一般/较好），再定价格和赠送力度", s:3},
+      {l:"A", t:"先算清成本和预期账（含保守/正常情况），再定价格和赠送力度", s:3},
       {l:"B", t:"参考周边同行定价，比他们便宜一点或差不多", s:1},
       {l:"C", t:"看心情或看人报价，做活动凭感觉送", s:0}
     ],
-    symptom: "凭感觉定价、看别人脸色打折，看着热闹一算账白忙甚至倒贴。",
-    fix: "先把「最坏情况账」算正：任何活动必须保证“客人只来一次、赠品全拿走”时依然不亏，再谈放大。"
+    symptom: "凭感觉定价或让利，活动看着热闹，一算账可能白忙。",
+    fix: "先把「单笔账」算明白：搞清每单扣除直接成本后剩多少，再决定让利的上限。"
   },
   {
-    dim: "老客复购与追销", section: "2.6 追销复购 / 2.5 私域与复购运营",
-    title: "客户在你这买过第一次、加上微信之后，你们实际做了什么？",
+    dim: "老客复购跟进",
+    title: "客户在你这里消费过之后，你们平时是怎么跟进他们的？",
     opts: [
       {l:"A", t:"有固定跟进节奏（如用后回访、周期提醒、老客专属活动）", s:3},
       {l:"B", t:"加了微信，但基本只在逢年过节群发问候或广告", s:1},
-      {l:"C", t:"什么也没做，或者根本没加微信，等他想起再来", s:0}
+      {l:"C", t:"基本没有跟进（没加微信，或加了之后也没联系过）", s:0}
     ],
-    symptom: "新客做一次就断档，老客慢慢流失，每个月都在花冤枉钱重新拉新。",
-    fix: "做「7天老客追销方案」：挑一批有需求信号的老客，用专属理由+轻门槛权益做一轮精准唤醒，先赚老客的钱。"
+    symptom: "客户消费一次就断联，后续复购全靠顾客自己想起来。",
+    fix: "建立「轻量回访动作」：先从一个最容易坚持的回访时间点做起，给老客一个自然联系的理由。"
   },
   {
-    dim: "差异化卖点", section: "1.1 成交地基（信任×价值）/ 5.2 差异化策略",
+    dim: "差异化卖点表达",
     title: "如果顾客问“你家跟隔壁到底有啥不一样”，你们通常怎么答？",
     opts: [
-      {l:"A", t:"一句话就能说清具体好处，顾客听完当场点头", s:3},
+      {l:"A", t:"一句话就能说清具体好处，顾客听得明白", s:3},
       {l:"B", t:"说质量好、服务好、性价比高，说了半天顾客没啥反应", s:1},
       {l:"C", t:"说不清，只能说“你试试就知道了”", s:0}
     ],
-    symptom: "跟隔壁同质化，顾客感受不到非你不可的理由，只能比价。",
-    fix: "提炼「一句话独特卖点 + 真实理由」：把空泛的“服务好”换成顾客能感知的具体结果或工艺标准。"
+    symptom: "跟隔壁说着一样的话，顾客感受不到非选你不可的理由。",
+    fix: "打磨「一句大白话卖点」：把“质量好服务好”换成顾客能听懂的具体差别。"
   },
   {
-    dim: "老客转介绍机制", section: "3.6 转介绍与裂变",
+    dim: "老客转介绍机制",
     title: "老顾客满意之后，你们有没有固定的动作让他带朋友来？",
     opts: [
       {l:"A", t:"有明确的推荐权益或赠礼规则，老客知道怎么介绍、介绍有啥好处", s:3},
       {l:"B", t:"偶尔顺口说一句“有朋友可以介绍过来”，没有具体规则", s:1},
       {l:"C", t:"不好意思开口，完全靠老客自己想起来才介绍", s:0}
     ],
-    symptom: "老客满意却从不带人来，口碑白白流失，获客全靠硬花钱买。",
-    fix: "设计「双向得利转介绍主张」：给老客一个帮朋友省钱/省心的工具（而不是硬拉人返佣），让介绍变成顺手的人情。"
+    symptom: "老客满意却没有顺手带人的工具，口碑传播随缘。",
+    fix: "设计「双向顺手的人情钩子」：给老客一个帮朋友省心的由头，而不是硬让人拉人头。"
   }
 ];
 
 var T = [
-  {lo:0, hi:5,  n:"青铜", c:"tier-bronze",  d:"别紧张，很多店都在这一步。问题不是你不努力，而是还在靠“打折+硬扛”做生意，几个关键环节都没装上固定动作。本月千万别急着花钱买流量，先把漏得最凶的那个洞补上。"},
-  {lo:6, hi:9,  n:"白银", c:"tier-silver",  d:"你已经有一定经营意识，但动作主要靠人、靠临场发挥，还没变成稳定规则。就像水桶装了大半，桶壁上还有几个洞——你现在最该做的是把失分最严重的那一环固化成流程。"},
-  {lo:10,hi:12, n:"黄金", c:"tier-gold",    d:"基础动作已经跑通，超过大部分同行。剩下的提升不在“多做新花样”，而在把最弱的那 1–2 个环节从 60 分拉到 90 分，让成交、复购和转介绍互相带动。"},
-  {lo:13,hi:15, n:"钻石", c:"tier-diamond", d:"基本功很扎实。你这种店再往上走，拼的是后端产品梯队、老客户终身价值和把打法标准化复制的能力，不再靠单点促销。"}
+  {lo:0, hi:5,  n:"青铜", c:"tier-bronze",  d:"不少店都有类似情况：几个关键环节还没固定成顺手动作，容易靠临场发挥和打折硬撑。"},
+  {lo:6, hi:9,  n:"白银", c:"tier-silver",  d:"已经有一些经营动作，但还没形成稳定规则，不同店员或不同日子效果容易忽高忽低。"},
+  {lo:10,hi:12, n:"黄金", c:"tier-gold",    d:"基础动作已经跑通，接下来把最弱的 1–2 个环节补扎实，改善空间主要在这里。"},
+  {lo:13,hi:15, n:"钻石", c:"tier-diamond", d:"这 5 项基本功的自评很扎实，下一步可以看具体经营数据，找放大利润的杠杆。"}
 ];
 
 var cur = 0, score = 0, picked = [];
-
 var card = document.getElementById("card");
 var rs = document.getElementById("rs");
 var pw = document.getElementById("pw");
@@ -211,7 +210,7 @@ var pt = document.getElementById("pt");
 var toast = document.getElementById("toast");
 
 function init() {
-  card.innerHTML = '<div style="font-size:0.92rem;color:#d1d5db;line-height:1.8;margin-bottom:18px;text-align:left">不靠猜、不留联系方式也能直接看结果：<br>· 找出你店里<strong style="color:#fbbf24">失分最严重的 1–2 个漏钱环节</strong><br>· 给出对应的补缺方向（去补成交，还是补追销）<br>· 看完需要具体话术和算账表的，再领 198 元本月策略包</div><button class="start-btn" id="startBtn">开始免费测试（约 1 分钟）</button>';
+  card.innerHTML = '<div style="font-size:0.92rem;color:#d1d5db;line-height:1.8;margin-bottom:18px;text-align:left">不留联系方式也能当场免费看结果：<br>· 找出 5 个环节里<strong style="color:#fbbf24">相对薄弱的 1–2 项</strong><br>· 免费拿到对应的补缺方向<br>· 后续想要免费数据简评或 198 定制方案，看完按需自取</div><button class="start-btn" id="startBtn">开始免费测试（约 1 分钟）</button>';
   document.getElementById("startBtn").addEventListener("click", startQuiz);
 }
 
@@ -229,7 +228,7 @@ function showQ(i) {
   pf.style.width = Math.round((i / Q.length) * 100) + "%";
   pt.textContent = "第 " + (i + 1) + "/5 题";
   var q = Q[i];
-  var h = '<span class="question-label">第 ' + (i + 1) + ' 题 · 测「' + q.dim + '」</span>';
+  var h = '<span class="question-label">第 ' + (i + 1) + ' 题 · ' + q.dim + '</span>';
   h += "<h2>" + q.title + "</h2><div class='options'>";
   for (var j = 0; j < q.opts.length; j++) {
     var o = q.opts[j];
@@ -260,13 +259,11 @@ function showResult() {
     if (score >= T[i].lo && score <= T[i].hi) { tier = T[i]; break; }
   }
 
-  // 按每题得分升序排列；同分时按顺序优先（首单/复购等靠前）
   var order = [0, 1, 2, 3, 4].map(function(idx) {
     return { qIdx: idx, s: Q[idx].opts[picked[idx]].s };
   });
   order.sort(function(a, b) { return a.s - b.s || a.qIdx - b.qIdx; });
 
-  // 挑出失分维度：得分 < 3 的最多取 2 个；若全部满分则给放大方向
   var leaks = [];
   for (var j = 0; j < order.length && leaks.length < 2; j++) {
     if (order[j].s < 3) leaks.push(order[j].qIdx);
@@ -274,43 +271,57 @@ function showResult() {
 
   var leakHtml = "";
   if (leaks.length === 0) {
-    leakHtml = '<div class="sub-box"><h3>你的 5 个环节都选了高标准动作</h3><p>认知和动作都在线。下一步的重点不是补漏洞，而是<strong>把现有优势打包成更有吸引力的主张</strong>，放大客单价和后端利润。</p></div>';
+    leakHtml = '<div class="sub-box"><h3>5 个环节的自评都在线</h3><p>基础动作意识很好。您更需要的可能不是“补漏洞”，而是结合门店真实数据，看看客单价与后端利润还有没有放大空间。</p></div>';
   } else {
-    leakHtml = '<div class="section-divider">—— 你的漏钱定位（按失分程度）——</div>';
+    leakHtml = '<div class="section-divider">—— 薄弱环节定位（按失分程度）——</div>';
     for (var k = 0; k < leaks.length; k++) {
       var item = Q[leaks[k]];
       leakHtml += '<div class="sub-box">' +
-        '<div class="dim-tag">' + (k === 0 ? "首要漏点" : "次要漏点") + '</div>' +
-        "<h3>漏在「" + item.dim + "」</h3>" +
-        "<p><b>典型表现：</b>" + item.symptom + "</p>" +
-        "<p><b>本月方向：</b>" + item.fix + "</p>" +
+        '<div class="dim-tag">' + (k === 0 ? "首要薄弱项" : "次要薄弱项") + '</div>' +
+        "<h3>「" + item.dim + "」</h3>" +
+        "<p><b>常见表现：</b>" + item.symptom + "</p>" +
+        "<p><b>补缺方向（免费）：</b>" + item.fix + "</p>" +
         "</div>";
     }
   }
 
+  var leakNames = leaks.length ? leaks.map(function(idx) { return Q[idx].dim; }).join("、") : "基础动作较扎实";
+  var quizLink = "../tiangben/?leak=" + encodeURIComponent(leakNames);
+
+  var cardFirstLi = leaks.length
+    ? '<li><b>核心漏点诊断：</b>结合您的问卷数据与沟通，找准本月优先抓的 1 个重点</li>'
+    : '<li><b>增长空间诊断：</b>结合您的门店数据，判断客单价与后端利润从哪里放大</li>';
+
   var h = '<div class="card">' +
     '<div class="score-display">' + score + '<span> 分</span></div>' +
-    '<div class="tier-badge ' + tier.c + '">' + tier.n + '店主</div>' +
+    '<div class="tier-badge ' + tier.c + '">' + tier.n + '</div>' +
     '<div class="result-desc">' + tier.d + '</div>' +
+    '<div style="font-size:0.75rem;color:#6b7280;margin-top:8px">说明：分数反映上述动作规范程度，非财务收益承诺。</div>' +
   '</div>' +
   leakHtml +
+
   '<div class="price-card">' +
-    '<div class="pc-tag">不卖长篇报告 · 直接给能用的动作</div>' +
-    '<h3>198 元 · 本月堵漏策略包</h3>' +
-    '<div class="price-line">¥198 <span>/ 首月体验 · 只做 1 个最急的漏点</span></div>' +
+    '<div class="pc-tag">付费定制版 · 需要完整打法与算账选这个</div>' +
+    '<h3>198 元 · 门店本月定制策略方案</h3>' +
+    '<div class="price-line">¥198 <span>/ 次 · 单月定制，不自动续费</span></div>' +
     '<ul>' +
-      '<li><b>1 个漏点结论：</b>结合你的门店数据判断本月先堵哪，避免乱花钱引流</li>' +
-      '<li><b>1 套落地策略（二选一）：</b>「加了超级赠品的成交主张」<b>或</b>「老客追销方案」——含活动机制、海报/朋友圈文案、员工话术</li>' +
-      '<li><b>1 张老板三档算账表：</b>最坏 / 一般 / 较好情况各投多少、赚多少，<b>最坏情况算不正不给你</b></li>' +
-      '<li><b>7 天执行清单：</b>每天干什么、盯哪个指标、没效果先换什么（只换赠品/钩子，不乱改结构）</li>' +
+      cardFirstLi +
+      '<li><b>1 套为您店定制的本月打法：</b>按行业、预算与客群匹配具体策略（不套固定模板），含活动机制与话术文案</li>' +
+      '<li><b>1 张投入产出算账说明：</b>先按您的成本与客单算账，风险过大或账算不平的玩法会如实提醒，不硬推</li>' +
+      '<li><b>7 天执行指引：</b>每日动作、负责人和观察指标</li>' +
     '</ul>' +
-    '<div class="note">交付形式：微信发送精简方案文档（2–3 页，照着做就行），不是几十页理论报告。<br>你只需要配合提供几个关键数字（客单价、成本、客流/老客数），算账由我们做好。</div>' +
-    '<button type="button" class="cta-full" id="buyBtn">复制微信号 llq00707，发「策略包」了解领取</button>' +
+    '<div class="note">交付方式：微信发送为您定制的方案资料（精简、照着做即可）。<br>付费与交付节奏：<b>加微信确认需求后再付费</b>，交付时间与顾问约定。</div>' +
+    '<button type="button" class="cta-full" id="buyWxBtn">复制微信号 llq00707</button>' +
+    '<button type="button" class="cta-sub" id="buyMsgBtn">复制「测试结果 + 198咨询话术」</button>' +
   '</div>' +
-  '<a class="free-link-card" href="../tiangben/">' +
-    '<div class="t">想先让方案更贴合你的店？免费填 25 题门店问卷 →</div>' +
-    '<div class="d">约 3 分钟（大部分是点选）。填完会自动生成编号，加微信 llq00707 发送编号即可沟通方案。</div>' +
-  '</a>' +
+
+  '<div class="free-box">' +
+    '<div class="fb-tag">免费版 · 0 元</div>' +
+    '<h3>填 22 题摸底问卷，当场免费看《门店基础简评》</h3>' +
+    '<p>提交后本页当场生成您填报数据里的异常提醒与本月避坑建议（约 2–3 分钟，自动带上您刚才的测试薄弱项）。<br><b>免费版边界：</b>给基础方向与避坑提醒；<b>不含</b>具体活动机制、执行话术和投入产出算账表（需要这三样请选上方 198 定制版）。</p>' +
+    '<a class="fb-btn" id="freeQuizLink" href="' + quizLink + '">免费填 22 题，领基础简评 →</a>' +
+  '</div>' +
+
   '<div class="actions">' +
     '<button type="button" class="btn gold" id="shareBtn">分享给朋友</button>' +
     '<button type="button" class="btn" id="retryBtn">重新测试</button>' +
@@ -318,15 +329,19 @@ function showResult() {
 
   rs.innerHTML = h;
 
-  document.getElementById("buyBtn").addEventListener("click", function() {
-    copyWx("llq00707", "微信号已复制！去微信添加 llq00707，发送【策略包】即可");
+  var msgPaid = "你好，我刚做了门店漏点测试（自评 " + score + " 分，主要薄弱在「" + leakNames + "」），想咨询 198 元的门店本月定制策略方案。";
+  document.getElementById("buyWxBtn").addEventListener("click", function() {
+    copyWx("llq00707", "微信号已复制！去微信添加 llq00707，也可回来点下方按钮复制话术");
+  });
+  document.getElementById("buyMsgBtn").addEventListener("click", function() {
+    copyWx(msgPaid, "咨询话术（含您的测试结果）已复制！添加微信后直接粘贴发送即可");
   });
   document.getElementById("shareBtn").addEventListener("click", function() {
-    var txt = "我刚测了店里哪个环节在悄悄漏钱，漏在「" + (leaks.length ? Q[leaks[0]].dim : "基本功太扎实") + "」，段位是" + tier.n + "店主。你也来测测：";
+    var txt = "我刚测了店里的经营薄弱环节，最弱在「" + leakNames + "」。你也来测测：";
     if (navigator.share) {
-      navigator.share({ title: "3分钟测出你的店在悄悄漏钱", text: txt, url: window.location.href }).catch(function() {});
+      navigator.share({ title: "1分钟测出你的店漏在哪个环节", text: txt, url: window.location.href }).catch(function() {});
     } else {
-      fallbackCopy(txt + " " + window.location.href, function() { toastMsg("分享文案和链接已复制，去粘贴吧"); });
+      fallbackCopy(txt + " " + window.location.href, function() { toastMsg("分享文案和链接已复制"); });
     }
   });
   document.getElementById("retryBtn").addEventListener("click", startQuiz);
