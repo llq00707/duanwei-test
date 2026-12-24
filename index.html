@@ -329,7 +329,7 @@ function showResult() {
 
   rs.innerHTML = h;
 
-  var msgPaid = "你好，我刚做了门店漏点测试（自评 " + score + " 分，主要薄弱在「" + leakNames + "」），想咨询 198 元的门店本月定制策略方案。";
+  var msgPaid = leaks.length ? ("你好，我刚做了门店漏点测试（自评 " + score + " 分，主要薄弱在「" + leakNames + "」），想咨询 198 元的门店本月定制策略方案。") : ("你好，我刚做了门店漏点测试（自评 " + score + " 分，5 项基础动作都比较扎实），想咨询 198 元的门店本月定制策略方案，想重点看看客单价与后端利润怎么放大。");
   document.getElementById("buyWxBtn").addEventListener("click", function() {
     copyWx("llq00707", "微信号已复制！去微信添加 llq00707，也可回来点下方按钮复制话术");
   });
@@ -337,7 +337,7 @@ function showResult() {
     copyWx(msgPaid, "咨询话术（含您的测试结果）已复制！添加微信后直接粘贴发送即可");
   });
   document.getElementById("shareBtn").addEventListener("click", function() {
-    var txt = "我刚测了店里的经营薄弱环节，最弱在「" + leakNames + "」。你也来测测：";
+    var txt = leaks.length ? ("我刚测了店里的经营薄弱环节，最弱在「" + leakNames + "」。你也来测测：") : ("我刚测了店里的经营基础，自评 " + score + " 分、5 项动作都在线，看看你的店能得几分：");
     if (navigator.share) {
       navigator.share({ title: "1分钟测出你的店漏在哪个环节", text: txt, url: window.location.href }).catch(function() {});
     } else {
