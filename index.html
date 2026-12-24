@@ -93,12 +93,36 @@ body {
 }
 .toast.show { opacity: 1; }
 </style>
+<style>
+.sub-box { text-align: left; background: #111827; border: 1px solid #374151; border-radius: 14px; padding: 16px; margin-top: 16px; }
+.sub-box h3 { font-size: 0.95rem; color: #fbbf24; margin-bottom: 8px; }
+.sub-box .dim-tag { display:inline-block; font-size:0.72rem; background:#374151; color:#e5e7eb; border-radius:6px; padding:2px 8px; margin-bottom:8px; }
+.sub-box p { font-size: 0.86rem; color: #d1d5db; line-height: 1.7; margin-bottom: 6px; }
+.sub-box p b { color: #f3f4f6; }
+.leak-rank { font-size: 0.75rem; color: #9ca3af; margin-bottom: 8px; }
+.price-card { background: linear-gradient(180deg, #1f2937 0%, #27272a 100%); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 20px 18px; margin-top: 18px; text-align: left; }
+.price-card .pc-tag { font-size: 0.72rem; color: #111827; background: #fbbf24; font-weight: 700; padding: 3px 10px; border-radius: 6px; display: inline-block; margin-bottom: 10px; }
+.price-card h3 { font-size: 1.12rem; color: #fbbf24; margin-bottom: 6px; }
+.price-card .price-line { font-size: 1.5rem; font-weight: 800; color: #fff; margin: 6px 0 12px; }
+.price-card .price-line span { font-size: 0.8rem; color: #9ca3af; font-weight: 400; }
+.price-card ul { list-style: none; margin: 0 0 12px; }
+.price-card li { font-size: 0.86rem; color: #e5e7eb; line-height: 1.65; margin-bottom: 7px; padding-left: 18px; position: relative; }
+.price-card li::before { content: "✓"; position: absolute; left: 0; color: #fbbf24; font-weight: 700; }
+.price-card li b { color: #fbbf24; }
+.price-card .note { font-size: 0.76rem; color: #9ca3af; line-height: 1.6; margin-bottom: 12px; }
+.cta-full { display: block; width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #111827; border: none; border-radius: 12px; padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; }
+.cta-full:active { transform: scale(0.98); }
+.free-link-card { display: block; background: #1f2937; border: 1px solid #374151; border-radius: 14px; padding: 15px 16px; margin-top: 12px; text-decoration: none; color: #e5e7eb; text-align: left; }
+.free-link-card .t { font-size: 0.9rem; font-weight: 600; color: #fbbf24; margin-bottom: 4px; }
+.free-link-card .d { font-size: 0.78rem; color: #9ca3af; line-height: 1.5; }
+.section-divider { text-align: center; font-size: 0.78rem; color: #6b7280; margin: 18px 0 4px; }
+</style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <h1>3分钟测出你的店在悄悄漏多少钱</h1>
-    <p>5道题，做完自动出结果 · 入门体验，首月 198 元起</p>
+    <h1>3分钟测出你的店在悄悄漏钱</h1>
+    <p>5道经营动作题 · 测出漏在哪个环节 · 免费出结果</p>
   </div>
   <div class="progress-wrap" id="pw">
     <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
@@ -110,145 +134,230 @@ body {
 </div>
 
 <script>
+// 5 道题对应 5 个独立漏钱维度（全部为可观察的经营动作，不考态度口号）
+// s 值仅用于总分段位；漏点定位看“哪道题得分低”，不看总分一刀切
 var Q = [
-  {label:"第 1 题",title:"客人进店逛了一圈走了，你觉得是因为？",opts:[
-    {l:"A",t:"他没找到必须买的理由",s:3},
-    {l:"B",t:"随便看看很正常",s:1},
-    {l:"C",t:"今天不需要，下次可能会买",s:0}
-  ]},
-  {label:"第 2 题",title:"你的定价逻辑最接近哪种？",opts:[
-    {l:"A",t:"参考同行，比他们便宜一点",s:1},
-    {l:"B",t:"看心情或看人定价",s:0},
-    {l:"C",t:"根据成本和市场接受度理性定价",s:3}
-  ]},
-  {label:"第 3 题",title:"客户买完第一次后，你做了什么？",opts:[
-    {l:"A",t:"加了微信，但从来没主动聊过",s:1},
-    {l:"B",t:"什么也没做，等他下次再来",s:0},
-    {l:"C",t:"加了微信，定期发内容问候活动通知",s:3}
-  ]},
-  {label:"第 4 题",title:"如果有人问你家和隔壁有啥区别，你会？",opts:[
-    {l:"A",t:"一句话说清楚，对方听完点头",s:3},
-    {l:"B",t:"说了一堆，对方好像没听懂",s:1},
-    {l:"C",t:"你试试就知道了",s:0}
-  ]},
-  {label:"第 5 题",title:"你更在意什么？",opts:[
-    {l:"A",t:"每单能赚多少",s:0},
-    {l:"B",t:"客户会不会再来",s:1},
-    {l:"C",t:"客户会不会介绍朋友来",s:3}
-  ]}
+  {
+    dim: "首单成交主张", section: "1.5 成交主张与成交条款 / 1.7 超级赠品",
+    title: "面对进店犹豫、嫌贵的顾客，你们主要靠什么让他下单？",
+    opts: [
+      {l:"A", t:"有一套固定的权益+赠品组合主张，员工照着讲", s:3},
+      {l:"B", t:"平时靠店员个人发挥，逢年过节才做活动", s:1},
+      {l:"C", t:"主要靠打折降价，或者客人走了也没办法", s:0}
+    ],
+    symptom: "客人来了留不住、一嫌贵就只能降价，利润越卖越薄。",
+    fix: "做「加了超级赠品的成交主张」：价格一分不降，用高感知低成本的赠品组合把“不值”变成“太值了”。"
+  },
+  {
+    dim: "定价与毛利账", section: "1.1 成交地基 / 3.4 计算鱼饵成本",
+    title: "你们给主力产品或活动定价时，最接近下面哪种做法？",
+    opts: [
+      {l:"A", t:"先算清成本和三档账（最坏/一般/较好），再定价格和赠送力度", s:3},
+      {l:"B", t:"参考周边同行定价，比他们便宜一点或差不多", s:1},
+      {l:"C", t:"看心情或看人报价，做活动凭感觉送", s:0}
+    ],
+    symptom: "凭感觉定价、看别人脸色打折，看着热闹一算账白忙甚至倒贴。",
+    fix: "先把「最坏情况账」算正：任何活动必须保证“客人只来一次、赠品全拿走”时依然不亏，再谈放大。"
+  },
+  {
+    dim: "老客复购与追销", section: "2.6 追销复购 / 2.5 私域与复购运营",
+    title: "客户在你这买过第一次、加上微信之后，你们实际做了什么？",
+    opts: [
+      {l:"A", t:"有固定跟进节奏（如用后回访、周期提醒、老客专属活动）", s:3},
+      {l:"B", t:"加了微信，但基本只在逢年过节群发问候或广告", s:1},
+      {l:"C", t:"什么也没做，或者根本没加微信，等他想起再来", s:0}
+    ],
+    symptom: "新客做一次就断档，老客慢慢流失，每个月都在花冤枉钱重新拉新。",
+    fix: "做「7天老客追销方案」：挑一批有需求信号的老客，用专属理由+轻门槛权益做一轮精准唤醒，先赚老客的钱。"
+  },
+  {
+    dim: "差异化卖点", section: "1.1 成交地基（信任×价值）/ 5.2 差异化策略",
+    title: "如果顾客问“你家跟隔壁到底有啥不一样”，你们通常怎么答？",
+    opts: [
+      {l:"A", t:"一句话就能说清具体好处，顾客听完当场点头", s:3},
+      {l:"B", t:"说质量好、服务好、性价比高，说了半天顾客没啥反应", s:1},
+      {l:"C", t:"说不清，只能说“你试试就知道了”", s:0}
+    ],
+    symptom: "跟隔壁同质化，顾客感受不到非你不可的理由，只能比价。",
+    fix: "提炼「一句话独特卖点 + 真实理由」：把空泛的“服务好”换成顾客能感知的具体结果或工艺标准。"
+  },
+  {
+    dim: "老客转介绍机制", section: "3.6 转介绍与裂变",
+    title: "老顾客满意之后，你们有没有固定的动作让他带朋友来？",
+    opts: [
+      {l:"A", t:"有明确的推荐权益或赠礼规则，老客知道怎么介绍、介绍有啥好处", s:3},
+      {l:"B", t:"偶尔顺口说一句“有朋友可以介绍过来”，没有具体规则", s:1},
+      {l:"C", t:"不好意思开口，完全靠老客自己想起来才介绍", s:0}
+    ],
+    symptom: "老客满意却从不带人来，口碑白白流失，获客全靠硬花钱买。",
+    fix: "设计「双向得利转介绍主张」：给老客一个帮朋友省钱/省心的工具（而不是硬拉人返佣），让介绍变成顺手的人情。"
+  }
 ];
 
 var T = [
-  {lo:0,hi:5,n:"青铜",c:"tier-bronze",
-   d:"别紧张，80%的老板都在这。问题不是你没努力，是你的努力没打到点上。你现在最需要的不是再做点什么，而是先停一下，看清楚钱到底从哪个洞漏出去的。加我微信 llq00707，发你一份《经营漏钱自查清单》，对着过一遍，比乱折腾管用100倍。"},
-  {lo:6,hi:9,n:"白银",c:"tier-silver",
-   d:"你有基础，但几个关键动作没做到位。就像水龙头拧得够紧，但水管上有个沙眼——不大，但一年下来也不少。你现在差的是把对的顺序做对。加我微信 llq00707，送你一份《3个7天见效的堵漏动作》，针对你这种有底子但差一口气的店。"},
-  {lo:10,hi:12,n:"黄金",c:"tier-gold",
-   d:"很少见了。你的经营逻辑是通的，剩下的是把80分做到95分。这种级别的优化，差的就是那一点点认知差。加我微信 llq00707，送你一份《利润放大镜：一个动作让客单价翻倍的案例拆解》。"},
-  {lo:13,hi:15,n:"钻石",c:"tier-diamond",
-   d:"要么偷看了答案，要么就是真天选商家。这个段位的人，通常在找怎么从赚钱变成自动赚钱。加我微信 llq00707，送你一份《增量杠杆：不增加客流也能涨利润的3个开关》。"}
+  {lo:0, hi:5,  n:"青铜", c:"tier-bronze",  d:"别紧张，很多店都在这一步。问题不是你不努力，而是还在靠“打折+硬扛”做生意，几个关键环节都没装上固定动作。本月千万别急着花钱买流量，先把漏得最凶的那个洞补上。"},
+  {lo:6, hi:9,  n:"白银", c:"tier-silver",  d:"你已经有一定经营意识，但动作主要靠人、靠临场发挥，还没变成稳定规则。就像水桶装了大半，桶壁上还有几个洞——你现在最该做的是把失分最严重的那一环固化成流程。"},
+  {lo:10,hi:12, n:"黄金", c:"tier-gold",    d:"基础动作已经跑通，超过大部分同行。剩下的提升不在“多做新花样”，而在把最弱的那 1–2 个环节从 60 分拉到 90 分，让成交、复购和转介绍互相带动。"},
+  {lo:13,hi:15, n:"钻石", c:"tier-diamond", d:"基本功很扎实。你这种店再往上走，拼的是后端产品梯队、老客户终身价值和把打法标准化复制的能力，不再靠单点促销。"}
 ];
 
-var cur=0, score=0;
-var card=document.getElementById("card");
-var rs=document.getElementById("rs");
-var pw=document.getElementById("pw");
-var pf=document.getElementById("pf");
-var pt=document.getElementById("pt");
-var toast=document.getElementById("toast");
+var cur = 0, score = 0, picked = [];
 
-function init(){
-  card.innerHTML='<button class="start-btn" onclick="startQuiz()">开始测试</button>';
+var card = document.getElementById("card");
+var rs = document.getElementById("rs");
+var pw = document.getElementById("pw");
+var pf = document.getElementById("pf");
+var pt = document.getElementById("pt");
+var toast = document.getElementById("toast");
+
+function init() {
+  card.innerHTML = '<div style="font-size:0.92rem;color:#d1d5db;line-height:1.8;margin-bottom:18px;text-align:left">不靠猜、不留联系方式也能直接看结果：<br>· 找出你店里<strong style="color:#fbbf24">失分最严重的 1–2 个漏钱环节</strong><br>· 给出对应的补缺方向（去补成交，还是补追销）<br>· 看完需要具体话术和算账表的，再领 198 元本月策略包</div><button class="start-btn" id="startBtn">开始免费测试（约 1 分钟）</button>';
+  document.getElementById("startBtn").addEventListener("click", startQuiz);
 }
-function startQuiz(){
-  score=0; cur=0;
-  rs.classList.remove("on"); rs.innerHTML="";
+
+function startQuiz() {
+  score = 0; cur = 0; picked = [];
+  rs.classList.remove("on"); rs.innerHTML = "";
   pw.classList.add("on");
+  card.style.display = "block";
   showQ(0);
 }
-function showQ(i){
-  if(i>=Q.length){ showResult(); return; }
-  cur=i;
-  var pct=Math.round((i/Q.length)*100);
-  pf.style.width=pct+"%";
-  pt.textContent="第 "+(i+1)+"/"+Q.length+" 题";
-  var q=Q[i];
-  var h='<span class="question-label">'+q.label+"</span>";
-  h+="<h2>"+q.title+"</h2>";
-  h+='<div class="options">';
-  for(var j=0;j<q.opts.length;j++){
-    var o=q.opts[j];
-    h+='<button class="option" data-s="'+o.s+'"><span class="letter">'+o.l+"</span>"+o.t+"</button>";
+
+function showQ(i) {
+  if (i >= Q.length) { showResult(); return; }
+  cur = i;
+  pf.style.width = Math.round((i / Q.length) * 100) + "%";
+  pt.textContent = "第 " + (i + 1) + "/5 题";
+  var q = Q[i];
+  var h = '<span class="question-label">第 ' + (i + 1) + ' 题 · 测「' + q.dim + '」</span>';
+  h += "<h2>" + q.title + "</h2><div class='options'>";
+  for (var j = 0; j < q.opts.length; j++) {
+    var o = q.opts[j];
+    h += '<button type="button" class="option" data-idx="' + j + '"><span class="letter">' + o.l + '</span>' + o.t + '</button>';
   }
-  h+="</div>";
-  card.innerHTML=h;
-  card.style.display="block";
-  card.style.opacity="1";
-  var btns=document.querySelectorAll(".option");
-  for(var k=0;k<btns.length;k++){
-    btns[k].addEventListener("click",function(){
-      var s=parseInt(this.getAttribute("data-s"));
-      score+=s;
-      showQ(cur+1);
+  h += "</div>";
+  card.innerHTML = h;
+  var btns = card.querySelectorAll(".option");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener("click", function() {
+      var idx = parseInt(this.getAttribute("data-idx"), 10);
+      picked.push(idx);
+      score += Q[cur].opts[idx].s;
+      showQ(cur + 1);
     });
   }
 }
-function showResult(){
-  pf.style.width="100%";
-  pt.textContent="完成";
-  card.style.display="none";
+
+function showResult() {
+  pf.style.width = "100%";
+  pt.textContent = "完成";
+  card.style.display = "none";
+  pw.classList.remove("on");
   rs.classList.add("on");
-  var tier=T[0];
-  for(var i=0;i<T.length;i++){
-    if(score>=T[i].lo && score<=T[i].hi){ tier=T[i]; break; }
+
+  var tier = T[0];
+  for (var i = 0; i < T.length; i++) {
+    if (score >= T[i].lo && score <= T[i].hi) { tier = T[i]; break; }
   }
-  var h='<div class="score-display">'+score+"<span> 分</span></div>";
-  h+='<div class="tier-badge '+tier.c+'">'+tier.n+"店主</div>";
-  h+='<div class="result-desc">'+tier.d+"</div>";
-  h+='<div class="wechat-cta"><div class="wx-label">加微信领取专属资料</div>';
-  h+='<div class="wx-id">llq00707</div>';
-  h+='<button class="copy-btn" id="copyWx">复制微信号</button></div>';
-  h+='<div class="actions">';
-  h+='<button class="btn gold" id="shareBtn">分享给朋友</button>';
-  h+='<button class="btn" id="retryBtn">重新测试</button>';
-  h+="</div>";
-  rs.innerHTML=h;
 
-  document.getElementById("copyWx").addEventListener("click",function(){
-    var t=this;
-    if(navigator.clipboard){
-      navigator.clipboard.writeText("llq00707").then(function(){
-        t.textContent="已复制"; toastMsg("微信号已复制，去微信添加 llq00707");
-        setTimeout(function(){ t.textContent="复制微信号"; },2000);
-      });
+  // 按每题得分升序排列；同分时按顺序优先（首单/复购等靠前）
+  var order = [0, 1, 2, 3, 4].map(function(idx) {
+    return { qIdx: idx, s: Q[idx].opts[picked[idx]].s };
+  });
+  order.sort(function(a, b) { return a.s - b.s || a.qIdx - b.qIdx; });
+
+  // 挑出失分维度：得分 < 3 的最多取 2 个；若全部满分则给放大方向
+  var leaks = [];
+  for (var j = 0; j < order.length && leaks.length < 2; j++) {
+    if (order[j].s < 3) leaks.push(order[j].qIdx);
+  }
+
+  var leakHtml = "";
+  if (leaks.length === 0) {
+    leakHtml = '<div class="sub-box"><h3>你的 5 个环节都选了高标准动作</h3><p>认知和动作都在线。下一步的重点不是补漏洞，而是<strong>把现有优势打包成更有吸引力的主张</strong>，放大客单价和后端利润。</p></div>';
+  } else {
+    leakHtml = '<div class="section-divider">—— 你的漏钱定位（按失分程度）——</div>';
+    for (var k = 0; k < leaks.length; k++) {
+      var item = Q[leaks[k]];
+      leakHtml += '<div class="sub-box">' +
+        '<div class="dim-tag">' + (k === 0 ? "首要漏点" : "次要漏点") + '</div>' +
+        "<h3>漏在「" + item.dim + "」</h3>" +
+        "<p><b>典型表现：</b>" + item.symptom + "</p>" +
+        "<p><b>本月方向：</b>" + item.fix + "</p>" +
+        "</div>";
+    }
+  }
+
+  var h = '<div class="card">' +
+    '<div class="score-display">' + score + '<span> 分</span></div>' +
+    '<div class="tier-badge ' + tier.c + '">' + tier.n + '店主</div>' +
+    '<div class="result-desc">' + tier.d + '</div>' +
+  '</div>' +
+  leakHtml +
+  '<div class="price-card">' +
+    '<div class="pc-tag">不卖长篇报告 · 直接给能用的动作</div>' +
+    '<h3>198 元 · 本月堵漏策略包</h3>' +
+    '<div class="price-line">¥198 <span>/ 首月体验 · 只做 1 个最急的漏点</span></div>' +
+    '<ul>' +
+      '<li><b>1 个漏点结论：</b>结合你的门店数据判断本月先堵哪，避免乱花钱引流</li>' +
+      '<li><b>1 套落地策略（二选一）：</b>「加了超级赠品的成交主张」<b>或</b>「老客追销方案」——含活动机制、海报/朋友圈文案、员工话术</li>' +
+      '<li><b>1 张老板三档算账表：</b>最坏 / 一般 / 较好情况各投多少、赚多少，<b>最坏情况算不正不给你</b></li>' +
+      '<li><b>7 天执行清单：</b>每天干什么、盯哪个指标、没效果先换什么（只换赠品/钩子，不乱改结构）</li>' +
+    '</ul>' +
+    '<div class="note">交付形式：微信发送精简方案文档（2–3 页，照着做就行），不是几十页理论报告。<br>你只需要配合提供几个关键数字（客单价、成本、客流/老客数），算账由我们做好。</div>' +
+    '<button type="button" class="cta-full" id="buyBtn">复制微信号 llq00707，发「策略包」了解领取</button>' +
+  '</div>' +
+  '<a class="free-link-card" href="../tiangben/">' +
+    '<div class="t">想先让方案更贴合你的店？免费填 25 题门店问卷 →</div>' +
+    '<div class="d">约 3 分钟（大部分是点选）。填完会自动生成编号，加微信 llq00707 发送编号即可沟通方案。</div>' +
+  '</a>' +
+  '<div class="actions">' +
+    '<button type="button" class="btn gold" id="shareBtn">分享给朋友</button>' +
+    '<button type="button" class="btn" id="retryBtn">重新测试</button>' +
+  '</div>';
+
+  rs.innerHTML = h;
+
+  document.getElementById("buyBtn").addEventListener("click", function() {
+    copyWx("llq00707", "微信号已复制！去微信添加 llq00707，发送【策略包】即可");
+  });
+  document.getElementById("shareBtn").addEventListener("click", function() {
+    var txt = "我刚测了店里哪个环节在悄悄漏钱，漏在「" + (leaks.length ? Q[leaks[0]].dim : "基本功太扎实") + "」，段位是" + tier.n + "店主。你也来测测：";
+    if (navigator.share) {
+      navigator.share({ title: "3分钟测出你的店在悄悄漏钱", text: txt, url: window.location.href }).catch(function() {});
     } else {
-      toastMsg("微信号：llq00707");
+      fallbackCopy(txt + " " + window.location.href, function() { toastMsg("分享文案和链接已复制，去粘贴吧"); });
     }
   });
-
-  document.getElementById("shareBtn").addEventListener("click",function(){
-    var txt="我刚测了我的店是"+tier.n+"店主（"+score+"分），你的店什么段位？3分钟免费测一下";
-    if(navigator.share){
-      navigator.share({title:"3分钟测出你的店在悄悄漏多少钱",text:txt,url:window.location.href}).catch(function(){});
-    } else {
-      if(navigator.clipboard){
-        navigator.clipboard.writeText(txt+" "+window.location.href).then(function(){
-          toastMsg("分享文案已复制，去粘贴吧");
-        });
-      }
-    }
-  });
-
-  document.getElementById("retryBtn").addEventListener("click",function(){
-    rs.classList.remove("on"); rs.innerHTML="";
-    card.style.display="block";
-    startQuiz();
-  });
+  document.getElementById("retryBtn").addEventListener("click", startQuiz);
 }
-function toastMsg(m){
-  toast.textContent=m; toast.classList.add("show");
-  setTimeout(function(){ toast.classList.remove("show"); },2200);
+
+function copyWx(text, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { toastMsg(msg); }).catch(function() { fallbackCopy(text, function() { toastMsg(msg); }); });
+  } else {
+    fallbackCopy(text, function() { toastMsg(msg); });
+  }
 }
+
+function fallbackCopy(text, cb) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  cb();
+}
+
+function toastMsg(m) {
+  toast.textContent = m;
+  toast.classList.add("show");
+  setTimeout(function() { toast.classList.remove("show"); }, 2600);
+}
+
 init();
 </script>
 </body>
