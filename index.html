@@ -211,7 +211,8 @@ var pt = document.getElementById("pt");
 var toast = document.getElementById("toast");
 
 function init() {
-  card.innerHTML = '<div style="font-size:0.92rem;color:#d1d5db;line-height:1.8;margin-bottom:18px;text-align:left">不留联系方式也能当场免费看结果：<br>· 找出 5 个环节里<strong style="color:#fbbf24">相对薄弱的 1–2 项</strong><br>· 免费拿到对应的补缺方向<br>· 后续想要免费数据简评或 198 定制方案，看完按需自取</div><button class="start-btn" id="startBtn">开始免费测试（约 1 分钟）</button>';
+  card.style.background = 'transparent'; card.style.border = 'none'; card.style.padding = '0';
+  card.innerHTML = '<button class="start-btn" id="startBtn" style="margin-top:20px">开始免费测试（约 1 分钟）</button>';
   document.getElementById("startBtn").addEventListener("click", startQuiz);
 }
 
@@ -220,6 +221,7 @@ function startQuiz() {
   rs.classList.remove("on"); rs.innerHTML = "";
   pw.classList.add("on");
   card.style.display = "block";
+  card.style.background = ''; card.style.border = ''; card.style.padding = '';
   showQ(0);
 }
 
