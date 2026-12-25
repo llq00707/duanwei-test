@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>1分钟测出你的店漏在哪个经营环节</title>
+<title>门店利润动作盘点自评</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; }
@@ -123,8 +123,8 @@ body {
 <body>
 <div class="container">
   <div class="header">
-    <h1>1分钟测出你的店漏在哪个环节</h1>
-    <p>5道经营动作题 · 找出薄弱环节 · 免费当场出结果</p>
+    <h1>门店利润动作盘点自评</h1>
+    <p>5 个核心动作自评・15 分制规范度・当场看清短板所在</p>
   </div>
   <div class="progress-wrap" id="pw">
     <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
@@ -323,7 +323,7 @@ function showResult() {
   document.getElementById("shareBtn").addEventListener("click", function() {
     var txt = "我刚测了店里的经营动作规范度，自评 " + score + " 分（组合码 " + code + "），看看你的店是什么组合：";
     if (navigator.share) {
-      navigator.share({ title: "1分钟测出你的店漏在哪个环节", text: txt, url: window.location.href }).catch(function() {});
+      navigator.share({ title: "门店利润动作盘点自评", text: txt, url: window.location.href }).catch(function() {});
     } else {
       fallbackCopy(txt + " " + window.location.href, function() { toastMsg("分享文案和链接已复制"); });
     }
